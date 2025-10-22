@@ -737,21 +737,6 @@ def make_decoys_convex_blend(Z_true, n_decoys, rng=None):
 
 +++
 
-````{exercise} Theoretical Conditions
-:label: ex-part1-q4
-
-Under what mathematical conditions is the non-negative constraint sufficient for unique recovery of $\mathbf{W}$? When is it insufficient? Formalize your intuition from the previous questions.
-````
-
-````{solution} ex-part1-q4
-:label: sol-part1-q4
-:class: dropdown
-
-TODO
-````
-
-+++
-
 ## The Noisy Signal
 
 > After the first dump, the hackers realized outsiders could verify and sometimes recover exact name vectors. For the second release they were more cautious: they intentionally **perturbed** the published name embeddings just enough that individual vectors can't be trivially matched, but not so much that the Government can't confirm the leak is genuine. In other words, the released ($\mathbf{Z}_2'$) are **noisy, close-to-true** versions of the real name embeddings. Your job: use the documents themselves (the leaked ($\mathbf{X}_2$)) together with this noisy prior to recover both the true atoms and the counts.
