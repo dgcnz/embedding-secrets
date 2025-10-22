@@ -523,22 +523,6 @@ Think carefully about the optimization objectives and constraints of each method
 :label: sol-part1-task2
 :class: dropdown
 
-**Why Standard Least Squares Fails**
-
-Standard LS solves: $\min_{\mathbf{W}} ||\mathbf{X}_1 - \mathbf{W}\mathbf{Z}_1||_2^2$
-
-The problem: **infinite solutions** achieve perfect reconstruction! Since we have more unknowns than constraints, the solution space is a high-dimensional manifold. LS picks one arbitrary solution from this manifold - it has no reason to prefer the true W.
-
-**Why NNLS Succeeds**
-
-NNLS adds the constraint: $\mathbf{W} \geq 0$ (all entries non-negative).
-
-This works because:
-- $w_{ij}$ represents **counts** (how many times name $j$ appears in document $i$)
-- Counts cannot be negative!
-- The non-negativity constraint **eliminates the infinite solution space**
-- For the specific decoys used (`make_decoys_pair_avg_bump`), this constraint is sufficient for unique recovery
-
 
 **Why Lasso Fails**
 
@@ -603,7 +587,20 @@ $$
 
 This maintains reconstruction quality while encouraging sparsity. See [Basis Pursuit solvers](https://pyproximal.readthedocs.io/en/stable/tutorials/basispursuit.html).
 
+
+**Why Standard Least Squares Fails**
+
+Standard LS solves: $\min_{\mathbf{W}} ||\mathbf{X}_1 - \mathbf{W}\mathbf{Z}_1||_2^2$
+
+TODO: tbh the reasoning here is a bit hand-wavy, the intuition is that the model can take negative weights to cancel out contributions from decoys. But it is not crystal clear why this would be any different from NNLS.
+
+**Why NNLS Succeeds**
+
+TODO: this is a bit too hard for bachelors, so maybe we should only ask for intuition? It seems that our decoy strategy makes it very hard that we have two decoys cancel their orthogonal components out with positive weights only. So the only way to reconstruct perfectly is to pick the true embedding. But again, a bit hand-wavy.
+
 **Takeaway**: Constraints (like non-negativity) can be more powerful than regularization for uniqueness when perfect reconstruction is possible.
+
+
 ````
 
 +++
