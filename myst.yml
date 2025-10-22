@@ -1,6 +1,6 @@
 version: 1
 project:
-  github: https://github.com/dgcnz/pcl
+  github: https://github.com/dgcnz/embedding-secrets
   id: 2b0f8c1c-13ec-46ad-b8e8-11f786257688
 site:
   template: article-theme

@@ -407,7 +407,7 @@ Let's check if FastText can recover the name:
 ```{code-cell} ipython3
 if 'fasttext' not in globals():  # Load only once (takes 30-60s)
     from gensim.models.fasttext import load_facebook_vectors
-    fasttext = load_facebook_vectors("../../{}".format(MODELS[MODEL]))
+    fasttext = load_facebook_vectors(f"{DATA_DIR}/{MODELS[MODEL]}")
 ```
 
 ```{code-cell} ipython3
@@ -771,7 +771,7 @@ X2_gt = W2_gt @ Z_gt
 
 # Given to student
 # Z2_init
-X2 = X[~mask_1]  # only the documents that were not decoded in PART 1
+X2 = X_gt[~mask_1]  # only the documents that were not decoded in PART 1
 
 print("Initial Z2 vectors:")
 for i in range(K2):

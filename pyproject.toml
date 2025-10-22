@@ -1,0 +1,14 @@
+[project]
+name = "embedding-secrets"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "gensim>=4.4.0",
+    "jupyter>=1.1.1",
+    "polars>=1.34.0",
+    "scikit-learn>=1.7.2",
+    "tokenizers>=0.22.1",
+    "torch>=2.9.0",
+]
